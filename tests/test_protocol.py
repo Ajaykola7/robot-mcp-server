@@ -88,6 +88,14 @@ class JsonRpcErrors(unittest.TestCase):
             self.assertEqual(reply["error"]["code"], -32700)
             self.assertIsNone(reply["id"])
 
+    def test_deeply_nested_json_is_a_parse_error_not_a_crash(self):
+        out = io.StringIO()
+        lines = "[" * 100000 + "\n" + json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"}) + "\n"
+        build_server().serve(io.StringIO(lines), out)
+        replies = [json.loads(line) for line in out.getvalue().splitlines()]
+        self.assertEqual(replies[0]["error"]["code"], -32700)
+        self.assertEqual(replies[1], {"jsonrpc": "2.0", "id": 1, "result": {}})      # still serving
+
     def test_invalid_requests(self):
         server = ready_server()
         cases = [

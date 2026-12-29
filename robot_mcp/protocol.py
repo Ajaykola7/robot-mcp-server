@@ -121,6 +121,8 @@ class McpServer:
             message = json.loads(line)
         except ValueError:
             return json.dumps(_error(None, PARSE_ERROR, "Parse error: the line is not valid JSON"))
+        except RecursionError:          # nested deeper than Python's stack allows; must not stop the server
+            return json.dumps(_error(None, PARSE_ERROR, "Parse error: the JSON is nested too deeply"))
         reply = self.handle_message(message)
         return None if reply is None else json.dumps(reply)
 
