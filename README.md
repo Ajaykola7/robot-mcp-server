@@ -38,7 +38,7 @@ Every call, allowed or not, is written to an audit log.
 Python 3.9+, no packages to install.
 
 ```bash
-python3 -m unittest discover -s tests -t .    # 55 tests, under a second
+python3 -m unittest discover -s tests -t .    # 56 tests, under a second
 python3 examples/demo_client.py               # a scripted client sorts the blocks over MCP
 python3 scripts/figure.py                     # draws that session as docs/session.png (needs matplotlib)
 ```
@@ -108,7 +108,7 @@ robot_mcp/client.py        a minimal stdio client, used by the demo and the test
 robot_mcp/render.py        text picture of the scene
 examples/demo_client.py    scripted session
 scripts/figure.py          the figure at the top of this README
-tests/                     55 unit and end-to-end tests
+tests/                     56 unit and end-to-end tests
 ```
 
 ## Limits
