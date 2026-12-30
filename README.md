@@ -4,25 +4,7 @@ A Model Context Protocol server that lets a language model operate a simulated p
 
 The server is written against the Python standard library only. The MCP layer (JSON-RPC 2.0 over stdio, the initialize handshake, tools and resources) is implemented here from the specification, not pulled in from an SDK.
 
-```
-+--------------------------------------------------+
-|..................................................|
-|.....@.................................:::::::::..|     @  gripper
-|.......................................:::::::::..|     R B G  blocks
-|..........R............................:::::::::..|     :  bins (red on top, blue below)
-|.......................................:::::::::..|     x  keep-out zone: a person works here
-|......................B....xxxxxxxxx...:::::::::..|
-|...........................xxxxxxxxx..............|
-|.......G...................xxxxxxxxx..............|
-|...........................xxxxxxxxx..............|
-|...........................xxxxxxxxx...:::::::::..|
-|............B..............xxxxxxxxx...:::::::::..|
-|.................R.........xxxxxxxxx...:::::::::..|
-|...........................xxxxxxxxx...:::::::::..|
-|...........................xxxxxxxxx...:::::::::..|
-|...........................xxxxxxxxx..............|
-+--------------------------------------------------+
-```
+![Top view of the robot cell during a scripted MCP session: where the blocks started, the gripper's moves that sort them into their bins, and the one command the safety layer refused because its straight path crossed the keep-out zone](docs/session.png)
 
 ## The idea
 
@@ -58,6 +40,7 @@ Python 3.9+, no packages to install.
 ```bash
 python3 -m unittest discover -s tests -t .    # 55 tests, under a second
 python3 examples/demo_client.py               # a scripted client sorts the blocks over MCP
+python3 scripts/figure.py                     # draws that session as docs/session.png (needs matplotlib)
 ```
 
 ### Connect it to Claude
@@ -124,6 +107,7 @@ robot_mcp/tools.py         the cell exposed as MCP tools, with the audit log
 robot_mcp/client.py        a minimal stdio client, used by the demo and the tests
 robot_mcp/render.py        text picture of the scene
 examples/demo_client.py    scripted session
+scripts/figure.py          the figure at the top of this README
 tests/                     55 unit and end-to-end tests
 ```
 
